@@ -1,0 +1,53 @@
+
+version: 2
+
+models:
+  - name: finance_days
+    description: >
+      Daily financial performance mart for the finance dashboard.
+      Combines order margins, operational margins, and shipping costs.
+      Sources: int_orders_margin, int_orders_operational,
+      and stg_raw__ship.
+      Grain: one row per date.
+    columns:
+      - name: date_date
+        description: Transaction date.
+        tests:
+          - not_null
+          - unique
+
+      - name: nb_transactions
+        description: Total number of distinct orders per day.
+        tests:
+          - not_null
+
+      - name: revenue
+        description: Total daily revenue.
+
+      - name: average_basket
+        description: Average revenue per order.
+
+      - name: margin
+        description: Total daily gross margin.
+
+      - name: operational_margin
+        description: Total daily operational margin.
+
+      - name: purchase_cost
+        description: Total daily product purchase cost.
+
+      - name: shipping_fee
+        description: Total daily shipping fees.
+
+      - name: logcost
+        description: Total daily logistics costs.
+
+      - name: ship_cost
+        description: Total daily shipment costs.
+
+      - name: total_logistics_cost
+        description: Combined logistics and shipment costs.
+
+      - name: quantity
+        description: Total quantity of products sold per day.
+
