@@ -1,0 +1,14 @@
+
+version: 2
+
+sources:
+  - name: raw
+    database: project-c980fc5b-d2fc-410c-816
+    schema: gz_raw_data
+    tables:
+      - name: sales
+        identifier: raw_gz_sales
+      - name: product
+        identifier: raw_gz_product
+      - name: ship
+        identifier: raw_gz_ship
